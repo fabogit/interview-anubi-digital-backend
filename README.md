@@ -1,4 +1,4 @@
-# interview-anubi-digital-backend
+# anubi-digital-backend
 
 > A NestJS 8 REST API microservice implementing in-memory cryptocurrency transaction querying, multi-currency ledger balance aggregation, and Swagger UI OpenAPI documentation.
 
@@ -8,17 +8,17 @@
 
 ## 📌 Architecture & Overview
 
-`JobInterview_anubi-backend` was engineered as a technical assessment backend service for Anubi Digital. It encapsulates financial transaction records (deposits, withdrawals, fees) across multiple digital asset classes (BTC, ETH, DOT) and exposes structured HTTP REST endpoints for client applications.
+`anubi-digital-backend` was engineered as a technical assessment backend service for Anubi Digital. It encapsulates financial transaction records (deposits, withdrawals, fees) across multiple digital asset classes (BTC, ETH, DOT) and exposes structured HTTP REST endpoints for client applications.
 
-The application follows NestJS modular architecture principles, isolating concerns into controllers, services, validation transfer objects (DTOs), and repository layers. It serves as the primary data supplier for its companion frontend service, [`interview-anubi-digital-frontend`](https://github.com/fabogit/interview-anubi-digital-frontend).
+The application follows NestJS modular architecture principles, isolating concerns into controllers, services, validation transfer objects (DTOs), and repository layers. It serves as the primary data supplier for its companion frontend service, [`anubi-digital-frontend`](https://github.com/fabogit/interview-anubi-digital-frontend).
 
 ```
                                   +-----------------------------------------------+
-                                  |         JobInterview_anubi-backend            |
+                                  |             anubi-digital-backend             |
                                   |                  (Port: 3081)                 |
                                   |                                               |
 [ Next.js Client ]                |  +---------------------+                      |
-(JobInterview_anubi-frontend)     |  | SwaggerModule (/api)|                      |
+(anubi-digital-frontend)          |  | SwaggerModule (/api)|                      |
         |                         |  +---------------------+                      |
         | HTTP (GET /v1/...)      |                                               |
         v                         |  +-----------------------------------------+  |
@@ -48,7 +48,7 @@ The application follows NestJS modular architecture principles, isolating concer
   * **Layered Architecture:** Clear decoupling between the HTTP transport layer (`AppController`), core aggregation business logic (`AppService`), and mock persistence (`TransactionsRepo`).
   * **DTO Input Validation:** Request payload transformation and boundary validation using `class-validator` and `class-transformer` pipes.
   * **OpenAPI / Swagger Integration:** Self-documenting API interface generated dynamically via `@nestjs/swagger` at the `/api` endpoint.
-  * **Paired Client-Server Contract:** Designed to supply normalized transaction data consumed by [`interview-anubi-digital-frontend`](https://github.com/fabogit/interview-anubi-digital-frontend).
+  * **Paired Client-Server Contract:** Designed to supply normalized transaction data consumed by [`anubi-digital-frontend`](https://github.com/fabogit/interview-anubi-digital-frontend).
 
 ---
 
